@@ -1,0 +1,27 @@
+# =============================================================================
+# CODEOWNERS - Define code owners for automatic review requests
+# =============================================================================
+# Documentation: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything in the repo
+* @your-username
+
+# CI/CD and Infrastructure
+/.github/ @your-username @devops-team
+/Dockerfile @your-username @devops-team
+/docker-compose.yml @your-username @devops-team
+
+# Application code
+/app/ @your-username @backend-team
+
+# Configuration files
+/pyproject.toml @your-username
+/.env.example @your-username
+
+# Tests
+/tests/ @your-username @backend-team
+
+# Security-sensitive files require additional review
+/.github/workflows/ @your-username @security-team
+/app/core/config.py @your-username @security-team
+

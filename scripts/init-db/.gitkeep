@@ -1,0 +1,3 @@
+# This directory contains database initialization scripts
+# Add SQL files here to be executed when the PostgreSQL container starts
+

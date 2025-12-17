@@ -6,7 +6,7 @@
 # -----------------------------------------------------------------------------
 # Stage 1: Builder - Install dependencies
 # -----------------------------------------------------------------------------
-FROM python:3.12-slim AS builder
+FROM python:3.14-slim AS builder
 
 # Install build dependencies
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -29,7 +29,7 @@ RUN uv sync --frozen --no-dev --no-editable
 # -----------------------------------------------------------------------------
 # Stage 2: Production - Final slim image
 # -----------------------------------------------------------------------------
-FROM python:3.12-slim AS production
+FROM python:3.14-slim AS production
 
 # Security: Create non-root user
 RUN groupadd --gid 1000 appgroup \
@@ -76,7 +76,7 @@ CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
 # -----------------------------------------------------------------------------
 # Stage 3: Development - With dev dependencies
 # -----------------------------------------------------------------------------
-FROM python:3.12-slim AS development
+FROM python:3.14-slim AS development
 
 # Install uv
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv

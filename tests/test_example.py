@@ -100,4 +100,3 @@ async def test_create_item_validation_error(client: AsyncClient) -> None:
     response = await client.post("/api/v1/example/", json=item_data)
 
     assert response.status_code == 422  # Validation error
-

@@ -56,7 +56,7 @@ class Settings(BaseSettings):
     REDIS_URL: str = "redis://localhost:6379/0"
 
     # Security
-    SECRET_KEY: str = "your-secret-key-change-in-production"
+    SECRET_KEY: str = "your-secret-key-change-in-production"  # noqa: S105
 
     # Logging
     LOG_LEVEL: str = "INFO"
@@ -84,4 +84,3 @@ def get_settings() -> Settings:
 
 # Global settings instance
 settings = get_settings()
-

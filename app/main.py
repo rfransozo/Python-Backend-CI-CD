@@ -1,7 +1,7 @@
 """FastAPI Application Entry Point."""
 
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
-from typing import AsyncGenerator
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
@@ -11,7 +11,7 @@ from app.core.config import settings
 
 
 @asynccontextmanager
-async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
+async def lifespan(_app: FastAPI) -> AsyncGenerator[None, None]:
     """Application lifespan context manager.
 
     Handles startup and shutdown events.
@@ -71,4 +71,3 @@ async def root() -> dict[str, str]:
         "message": f"Welcome to {settings.PROJECT_NAME}",
         "docs": "/docs" if settings.DEBUG else "Documentation disabled in production",
     }
-

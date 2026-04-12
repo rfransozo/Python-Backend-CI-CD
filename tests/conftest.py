@@ -30,4 +30,3 @@ def anyio_backend() -> str:
         str: Backend name.
     """
     return "asyncio"
-

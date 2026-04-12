@@ -25,4 +25,3 @@ async def test_root_endpoint(client: AsyncClient) -> None:
     data = response.json()
     assert "message" in data
     assert "FastAPI Backend" in data["message"]
-

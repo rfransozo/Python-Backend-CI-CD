@@ -11,7 +11,9 @@ class ItemCreate(BaseModel):
     """Schema for creating a new item."""
 
     name: str = Field(..., min_length=1, max_length=100, description="Item name")
-    description: str | None = Field(None, max_length=500, description="Item description")
+    description: str | None = Field(
+        None, max_length=500, description="Item description"
+    )
     price: float = Field(..., gt=0, description="Item price")
 
 
@@ -98,4 +100,3 @@ async def delete_item(item_id: int) -> None:
             detail=f"Item with id {item_id} not found",
         )
     del _items[item_id]
-

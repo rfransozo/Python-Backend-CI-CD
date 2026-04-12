@@ -13,4 +13,3 @@ api_router.include_router(
     prefix="/example",
     tags=["Example"],
 )
-
